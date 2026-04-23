@@ -2,30 +2,28 @@ import { Button } from "./Button";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
-describe("<Button />", () => {
-  it("Should render and click to button: ", async () => {
-    // Tạo một userInstance
+describe('<Button />', () => {
+  it('Should render button and click to button: ', async () => {
+    // Tạo một user instance
     const user = userEvent.setup()
-
-    // Tạo mock function onclick bằng jest
-    const onClick = jest.fn()
-
+    // Tạo mock function onClick bằng Jest
+    const onclick = jest.fn()
     // Mount component <Button /> vào DOM ảo trong môi trường test
-    render(<Button content="Click Me" onClick={onClick}/>)
+    render(<Button content="Click Me" onClick={onclick}/>)
 
-    // Dùng object screen truy vấn DOM global tìm cái button
-    // getByRole: tìm button vs role="button" và name=/click me/i (regular expression - (case - insensitive))
-    // name là nội dung hiển thị của button
-    const button = screen.getByRole("button", { name: /click me/i })
+    // Dùng object screen để truy vấn DOM global tìm cái button
+    // getByRole tìm button với role='button' và name=/click me/i  (regular expression (case-insensitive))
+    // name chính là nội dung hiển thị trong button
+    const button = screen.getByRole('button', { name: /click me/i })
 
     // Mô phỏng một click của người dùng vào button
     await user.click(button)
 
-    // Kiểm tra button vẫn đang nằm trong document (ko bị unmount)
+    //Kiểm tra button vẫn đang nằm trong document (ko bị unmount)
     expect(button).toBeInTheDocument()
-    // Kiểm tra mock onClick đã đc gọi đúng 1 lần khi click hay chưa.
-    expect(onClick).toHaveBeenCalledTimes(1)
+
+    // Kiểm tra mock onclick đã được gọi đúng 1 lần duy nhất
+    expect(onclick).toHaveBeenCalledTimes(1)
 
   })
 })
-
